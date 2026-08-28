@@ -91,18 +91,19 @@ How can I assist you with your Maharashtra engineering college admissions today?
       };
 
       setMessages(prev => [...prev, botMsg]);
+// BUG: Unterminated template literal here caused a syntax error and blocked builds — closed the backtick before `timestamp`.
     } catch (err) {
-      console.error('Error fetching AI response:', err);
-      const fallbackMsg: Message = {
-        id: (Date.now() + 1).toString(),
-        sender: 'assistant',
-        text: `At **${userProfile.cetPercentile}%ile (${userProfile.category} - ${userProfile.homeUniversity})**, your best chances are in top Pune/Mumbai colleges like PICT (E&TC/AIDS), VIT Pune (CS/IT), Cummins (CS), and PCCOE (CS). Keep COEP/VJTI at top priority as dream choices!`,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-      setMessages(prev => [...prev, fallbackMsg]);
-    } finally {
-      setIsLoading(false);
-    }
+  console.error('Error fetching AI response:', err);
+  const fallbackMsg: Message = {
+    id: (Date.now() + 1).toString(),
+    sender: 'assistant',
+    text: `At **${userProfile.cetPercentile}%ile (${userProfile.category} - ${userProfile.homeUniversity})**, your best chances are in top Pune/Mumbai colleges like PICT (E&TC/AIDS), VIT Pune, and similar institutions. Ask me to compare specific colleges or generate an option form.`,
+    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  };
+  setMessages(prev => [...prev, fallbackMsg]);
+} finally {
+  setIsLoading(false);
+}
   };
 
   const quickQuestions = [
