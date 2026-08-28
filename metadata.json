@@ -1,0 +1,7 @@
+{
+  "name": "Edulitics - MHT CET Counselling & College Predictor",
+  "description": "Maharashtra MHT-CET engineering admissions platform with college cutoffs, smart rank predictor, CAP option form builder, document tracker, and AI admission advisor.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+
